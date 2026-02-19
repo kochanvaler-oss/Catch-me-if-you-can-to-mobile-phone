@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+    <meta charset="UTF-8">
+    <title>Chyť ma ak to dokážeš!</title>
+    <style>
+        body { 
+            background: url('https://wallpaperaccess.com') no-repeat center center fixed; 
+            background-size: cover;
+            margin: 0; overflow: hidden; font-family: 'Tahoma', sans-serif;
+        }
+        
+        #menu {
+            position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+            background: #ece9d8; border: 3px solid #0054e3; padding: 30px;
+            text-align: center; z-index: 200; box-shadow: 10px 10px 0px rgba(0,0,0,0.3);
+            border-radius: 8px;
+        }
+
+        h1 { color: #003399; font-size: 24px; margin-bottom: 20px; }
+
+        .btn {
+            display: block; width: 220px; margin: 10px auto; padding: 12px;
+            cursor: pointer; font-weight: bold; color: white;
+            border: 2px solid #ffffff; border-radius: 5px; text-shadow: 1px 1px 2px black;
+        }
+
+        /* Farby pre rôzne levely */
+        .easy { background: #228b22; }
+        .medium { background: #e3a000; }
+        .hard { background: #cd5c5c; }
+        .insane { background: #000000; border-color: red; }
+
+        .btn:hover { opacity: 0.8; transform: scale(1.05); }
+
+        #mouse {
+            width: 70px; height: 70px; position: absolute; cursor: pointer; 
+            display: none; z-index: 150; font-size: 60px;
+            user-select: none;
+        }
+
+        #score-board {
+            position: absolute; top: 15px; left: 15px; background: #245edb;
+            color: white; padding: 10px 25px; border: 2px solid white;
+            border-radius: 5px; font-size: 22px; font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<div id="score-board">Body: 0 / 100</div>
+
+<div id="menu">
+    <h1>Chyť ma ak to dokážeš!</h1>
+    <button class="btn easy" onclick="startGame(1100)">Ľahký (Pomalá 🐭)</button>
+    <button class="btn medium" onclick="startGame(800)">Stredný</button>
+    <button class="btn hard" onclick="startGame(500)">Ťažký</button>
+    <button class="btn insane" onclick="startGame(300)">Veľmi ťažký (Rýchla! ⚡)</button>
+</div>
+
+<div id="mouse" onclick="catchMouse()">🐭</div>
+
+<script>
+    let score = 0;
+    let speed = 1000;
+    let gameInterval;
+    const mouse = document.getElementById('mouse');
+    const scoreBoard = document.getElementById('score-board');
+    const menu = document.getElementById('menu');
+
+    function startGame(selectedSpeed) {
+        speed = selectedSpeed;
+        score = 0;
+        scoreBoard.innerText = "Body: 0 / 100";
+        menu.style.display = "none";
+        mouse.style.display = "block";
+        
+        moveMouse();
+        gameInterval = setInterval(moveMouse, speed);
+    }
+
+    function moveMouse() {
+        // Zabezpečíme, aby myška nevybehla mimo obrazovku
+        const maxX = window.innerWidth - 80;
+        const maxY = window.innerHeight - 120;
+        
+        const x = Math.max(10, Math.random() * maxX);
+        const y = Math.max(10, Math.random() * maxY);
+        
+        mouse.style.left = x + "px";
+        mouse.style.top = y + "px";
+    }
+
+    function catchMouse() {
+        score++;
+        scoreBoard.innerText = "Body: " + score + " / 100";
+        
+        moveMouse();
+        clearInterval(gameInterval);
+        gameInterval = setInterval(moveMouse, speed);
+
+        if (score >= 100) {
+            alert("VÍŤAZSTVO! Dokázal si to a chytil si myšku 100-krát!");
+            location.reload();
+        }
+    }
+</script>
+
+</body>
+</html>
